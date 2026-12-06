@@ -13,14 +13,22 @@
     "find your clarity"
    ],
    "playlist": "https://www.youtube.com/playlist?list=PLVgjRivsQeSk"
+  },
+  {
+   "key": "clips",
+   "name": "Muffled Minds Clips",
+   "match": [
+    "muffled minds clips"
+   ],
+   "playlist": "https://www.youtube.com/playlist?list=PLbpRE0j_dTzI"
   }
  ],
  "episodes": [
   {
    "id": "ukNvbDGVVd4",
    "title": "Fix Your Own Street Before Blaming the Government",
-   "label": "PODCAST",
-   "series": "podcast",
+   "label": "CLIP",
+   "series": "clips",
    "date": "2026-12-06",
    "minutes": null,
    "guest": "",
@@ -29,8 +37,8 @@
   {
    "id": "gF64KgNQlmk",
    "title": "Car Production Up 80%, but Social Media Says Otherwise",
-   "label": "PODCAST",
-   "series": "podcast",
+   "label": "CLIP",
+   "series": "clips",
    "date": "2026-12-06",
    "minutes": null,
    "guest": "",
@@ -39,8 +47,8 @@
   {
    "id": "JOhlK7S04WY",
    "title": "Why industries doing corruption in Electricity Bills & Not filling Tax",
-   "label": "PODCAST",
-   "series": "podcast",
+   "label": "CLIP",
+   "series": "clips",
    "date": "2026-12-05",
    "minutes": null,
    "guest": "",
@@ -49,8 +57,8 @@
   {
    "id": "6t_Kgvsl6KI",
    "title": "Russians are selling Pakistani 500 Rs shoes in 60,000 Rs",
-   "label": "PODCAST",
-   "series": "podcast",
+   "label": "CLIP",
+   "series": "clips",
    "date": "2026-12-05",
    "minutes": null,
    "guest": "",
@@ -59,8 +67,8 @@
   {
    "id": "2RfXCqfdSjo",
    "title": "From Karachi to Peshawar | Shoe Business Empire",
-   "label": "PODCAST",
-   "series": "podcast",
+   "label": "CLIP",
+   "series": "clips",
    "date": "2026-12-04",
    "minutes": null,
    "guest": "",
@@ -69,8 +77,8 @@
   {
    "id": "1aWCTlY5oy8",
    "title": "I Will Never Sell my House Noor Mahal for even 100 Crore",
-   "label": "PODCAST",
-   "series": "podcast",
+   "label": "CLIP",
+   "series": "clips",
    "date": "2026-12-04",
    "minutes": null,
    "guest": "",
@@ -79,8 +87,8 @@
   {
    "id": "DbPJNFjq0V0",
    "title": "Some unemployed youngsters became SHO in Nawaz Shareef Era",
-   "label": "PODCAST",
-   "series": "podcast",
+   "label": "CLIP",
+   "series": "clips",
    "date": "2026-12-03",
    "minutes": null,
    "guest": "",
@@ -89,8 +97,8 @@
   {
    "id": "44VShH0WxkY",
    "title": "Ashamed of His Father's Job? One Teacher's Word Changed Everything",
-   "label": "PODCAST",
-   "series": "podcast",
+   "label": "CLIP",
+   "series": "clips",
    "date": "2026-12-03",
    "minutes": null,
    "guest": "",
@@ -496,5 +504,10 @@
    "guest": "",
    "page": "ep-1.html"
   }
+ ],
+ "_rules": [
+  "Clip videos (YouTube title ends with '| Muffled Minds Clips') belong ONLY to series 'clips' (tab 'Muffled Minds Clips').",
+  "Never put clips in the 'podcast' or 'find-your-clarity' series, never give them an episode page, never list them in the podcast ItemList.",
+  "The 'clips' series must stay the LAST entry in 'series'. See the SITE RULE in scripts/update_episodes.py."
  ]
 }

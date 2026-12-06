@@ -9,6 +9,12 @@ Run weekly by .github/workflows/update-episodes.yml (and by hand with
 2. Re-renders the episode cards on the homepage (latest 9) and the tabbed
    archive in episodes/index.html, plus the archive's ItemList JSON-LD.
 
+SITE RULE (for any human or AI editing this site): CLIP videos (YouTube titles ending "| Muffled Minds Clips") must
+NEVER appear in the "Podcast" tab, in "Find Your Clarity", or in the podcast ItemList. They live ONLY in their own
+tab "Muffled Minds Clips" (series key "clips" in data/episodes.json). The Podcast tab holds full podcast episodes only.
+Clips never get an episode page. This script enforces it: series_for() sends them to "clips", fetch_new() moves any
+already-listed clip there, and the archive ItemList skips them. Do not remove those checks.
+
 New series: add an entry to "series" in data/episodes.json with a "match" list
 of lowercase title fragments. Videos matching no series go to "podcast".
 """
@@ -75,6 +81,8 @@ def label_for(raw, series_key, series_name, eps):
         return f"SEASON {int(m.group(1))} · EP {int(m.group(2))}"
     m = re.search(r"(?:ep(?:isode)?\.?\s*#?\s*|e)(\d+)\s*$", raw.strip(), re.I)
     n = int(m.group(1)) if m else None
+    if series_key == CLIPS_KEY:
+        return "CLIP"
     if series_key == "podcast":
         return f"EP #{n}" if n else "PODCAST"
     if n is None:
@@ -82,8 +90,18 @@ def label_for(raw, series_key, series_name, eps):
     return f"{series_name.upper()} #{n:02d}"
 
 
+CLIPS_KEY = "clips"
+CLIP_MARK = "muffled minds clips"
+
+
+def is_clip_title(raw):
+    return CLIP_MARK in (raw or "").lower()
+
+
 def series_for(title, series):
     low = title.lower()
+    if is_clip_title(low):  # clips ALWAYS go to their own tab, never to the Podcast tab
+        return next(s for s in series if s["key"] == CLIPS_KEY)
     for s in series:
         if any(f in low for f in s["match"]):
             return s
@@ -94,11 +112,16 @@ def fetch_new(cfg):
     feed = ET.fromstring(get(FEED).read())
     known = {e["id"] for e in cfg["episodes"]}
     added = []
+    by_id = {e["id"]: e for e in cfg["episodes"]}
     for entry in feed.findall("a:entry", NS):
         vid = entry.find("yt:videoId", NS).text
-        if vid in known:
-            continue
         raw = entry.find("a:title", NS).text or ""
+        if vid in known:
+            old = by_id[vid]
+            if is_clip_title(raw) and old["series"] != CLIPS_KEY:  # fix a clip that was filed as Podcast
+                old["series"], old["label"], old["page"] = CLIPS_KEY, "CLIP", ""
+                print("moved to clips:", vid, old["title"])
+            continue
         published = entry.find("a:published", NS).text[:10]
         if is_short(vid):
             continue
@@ -248,7 +271,7 @@ def render(cfg):
     text = replace_block(arch.read_text(), "EPISODES", body)
 
     items = []
-    for n, e in enumerate(eps, 1):
+    for n, e in enumerate([x for x in eps if x["series"] != CLIPS_KEY], 1):
         url = f"{SITE}/episodes/{e['page']}" if e.get("page") else f"https://www.youtube.com/watch?v={e['id']}"
         items.append({"@type": "ListItem", "position": n, "url": url, "name": e["title"]})
     ld = json.dumps({"@context": "https://schema.org", "@type": "ItemList", "name": "Muffled Minds Podcast Episodes",
