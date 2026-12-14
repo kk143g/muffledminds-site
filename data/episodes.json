@@ -3,7 +3,9 @@
   {
    "key": "podcast",
    "name": "Podcast",
-   "match": [],
+   "match": [
+    "muffled minds podcast"
+   ],
    "playlist": "https://www.youtube.com/playlist?list=PLGwxKscM0gb04P3OGD_oVpbESOYBWZee4"
   },
   {
@@ -25,12 +27,12 @@
  ],
  "episodes": [
   {
-   "id": "LDpsGM0xFBU",
-   "title": "1 Hour 26 Min of Lofi Jazz Urdu Poetry | Shayari Meets Jazz | Faiz, Faraz, Iqbal, Ibn-e-insha & More",
-   "label": "PODCAST",
-   "series": "podcast",
-   "date": "2026-12-13",
-   "minutes": null,
+   "id": "Z-SBb9K7lRE",
+   "title": "Professionalism Is Dead — We Killed It Ourselves",
+   "label": "CLIP",
+   "series": "clips",
+   "date": "2026-12-14",
+   "minutes": 14,
    "guest": "",
    "page": ""
   },
@@ -608,6 +610,7 @@
  "_rules": [
   "Clip videos (YouTube title ends with '| Muffled Minds Clips') belong ONLY to series 'clips' (tab 'Muffled Minds Clips').",
   "Never put clips in the 'podcast' or 'find-your-clarity' series, never give them an episode page, never list them in the podcast ItemList.",
-  "The 'clips' series must stay the LAST entry in 'series'. See the SITE RULE in scripts/update_episodes.py."
+  "The 'clips' series must stay the LAST entry in 'series'. See the SITE RULE in scripts/update_episodes.py.",
+  "A new video is added ONLY if its title says 'Muffled Minds Podcast' (Podcast), 'Find Your Clarity' (Find Your Clarity) or 'Muffled Minds Clips' (Clips). Titles naming none of these are never added; there is no default to Podcast."
  ]
 }

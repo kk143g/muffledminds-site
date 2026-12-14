@@ -12,7 +12,12 @@ Run weekly by .github/workflows/update-episodes.yml (and by hand with
 SITE RULE (for any human or AI editing this site): CLIP videos (YouTube titles ending "| Muffled Minds Clips") must
 NEVER appear in the "Podcast" tab, in "Find Your Clarity", or in the podcast ItemList. They live ONLY in their own
 tab "Muffled Minds Clips" (series key "clips" in data/episodes.json). The Podcast tab holds full podcast episodes only.
-Clips never get an episode page. This script enforces it: series_for() sends them to "clips", fetch_new() moves any
+Clips never get an episode page.
+
+LIST RULE (2026-12-15): a NEW video is added ONLY if its YouTube title names its list, nothing else:
+  "Muffled Minds Podcast" -> Podcast tab | "Find Your Clarity" -> Find Your Clarity tab | "Muffled Minds Clips" -> Clips tab.
+A video whose title names none of these (music, poetry, other uploads...) is NOT added anywhere. There is no fallback
+to Podcast. The same applies to the YouTube playlists of these three lists. This script enforces it: series_for() sends them to "clips", fetch_new() moves any
 already-listed clip there, and the archive ItemList skips them. Do not remove those checks.
 
 New series: add an entry to "series" in data/episodes.json with a "match" list
@@ -99,13 +104,14 @@ def is_clip_title(raw):
 
 
 def series_for(title, series):
+    """Return the series whose name is in the title, or None (video is then NOT added anywhere)."""
     low = title.lower()
     if is_clip_title(low):  # clips ALWAYS go to their own tab, never to the Podcast tab
         return next(s for s in series if s["key"] == CLIPS_KEY)
     for s in series:
         if any(f in low for f in s["match"]):
             return s
-    return next(s for s in series if s["key"] == "podcast")
+    return None
 
 
 def fetch_new(cfg):
@@ -126,6 +132,9 @@ def fetch_new(cfg):
         if is_short(vid):
             continue
         s = series_for(raw, cfg["series"])
+        if s is None:
+            print("skipped (title names no list):", vid, raw)
+            continue
         ep = {
             "id": vid,
             "title": clean_title(raw),
