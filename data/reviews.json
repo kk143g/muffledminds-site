@@ -1,0 +1,14 @@
+{
+  "_rules": "Guest reviews shown on the homepage. Only real words a guest actually sent, published as written, never invented, edited or embellished. 'stars' only if the guest gave a rating. After editing run: python3 scripts/build_reviews.py",
+  "reviews": [
+    {
+      "name": "Ben Barbic",
+      "role": "Author · Signed Music Artist",
+      "photo": "assets/reviews/ben-barbic.webp",
+      "stars": 5,
+      "date": "Dec 2026",
+      "text": "Khawar is an absolute PRO at podcasting and interviewing in general. Having done 40+ podcast interviews now I can confidently say that Khawar is near the top in professionalism, branding and questions that bring out true value to the audience. I hope to return in the near future.",
+      "episode": "https://www.youtube.com/watch?v=l4DZFJlWR_A"
+    }
+  ]
+}

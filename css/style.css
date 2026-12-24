@@ -707,3 +707,16 @@ h1, h2, h3 { letter-spacing: -0.02em; }
   .gc-next { right: calc(50% - 70px); }
   .gc-card { min-width: 190px; max-width: 240px; bottom: 12%; }
 }
+
+/* Guest reviews */
+#reviews { padding-top: 0; }
+.review-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.review-card { flex: 1 1 340px; max-width: 720px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 26px 28px; }
+.review-card figcaption { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+.review-card img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: #1b1b1b; border: 1px solid rgba(216,176,104,0.45); flex: none; }
+.review-card h3 { font-family: 'Outfit', sans-serif; font-size: 1.1rem; color: var(--accent); }
+.review-role, .review-meta { color: var(--muted); font-size: 0.85rem; }
+.review-meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.review-stars { color: #e8a33d; letter-spacing: 2px; }
+.review-card blockquote { color: var(--text-soft); }
+.review-link { display: inline-block; margin-top: 16px; color: var(--accent); font-size: 0.9rem; }
